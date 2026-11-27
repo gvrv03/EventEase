@@ -35,3 +35,24 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # EventEase
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill in the values from your Appwrite
+project's Console. `.env.local` is ignored by Git and should not be committed.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APPWRITE_ENDPOINT` | Yes | Exact API endpoint shown in Appwrite Console → Project settings → Integrations/API. It must match the region where the project was created (for example `https://<region>.cloud.appwrite.io/v1`). |
+| `NEXT_PUBLIC_PROJECTID` | Yes | Appwrite project ID. Used by both the browser and server SDKs. |
+| `NEXT_PUBLIC_DATABASEID` | Yes | Database ID used for document operations. |
+| `NEXT_PUBLIC_USERS_ID` | Yes | Collection ID for user profile documents. |
+| `NEXT_PUBLIC_BUSINESS_ID` | Yes | Collection ID for business details. |
+| `NEXT_PUBLIC_EVENT_CREATION_ID` | Yes | Collection ID for event documents. |
+| `APPWRITE_API_KEY` | Yes for server-side user/admin operations | Secret Appwrite API key used by the Node SDK. Keep it server-only; do not add the `NEXT_PUBLIC_` prefix. |
+
+Use the same endpoint for both browser and server SDK calls. A region mismatch
+causes Appwrite to report that the project is not accessible in that region.
+After changing `.env.local`, restart the Next.js development server. Phone
+login also requires the appropriate authentication provider and web platform
+hostname to be configured in the Appwrite Console.

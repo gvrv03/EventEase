@@ -1,4 +1,3 @@
-import { AllUsers } from "@/config/appwriteServer";
 import { ID, Permission, Query, Role } from "appwrite";
 
 const {
@@ -72,11 +71,22 @@ export const GetSingleDocument = async (docid, collectionID, queries) => {
 };
 
 export const sendOTP = async (phoneNo) => {
-  const session = await UserAccount.createPhoneToken(
-    ID.unique(),
-    `+91${phoneNo}`
-  );
-  return session;
+  const digits = phoneNo.trim().replace(/\D/g, "");
+
+  if (!/^\d{10}$/.test(digits)) {
+    throw new Error("Enter a valid 10-digit phone number.");
+  }
+
+  try {
+    return await UserAccount.createPhoneToken(ID.unique(), `+91${digits}`);
+  } catch (error) {
+    if (error?.code === 403 || /blocked/i.test(error?.message || "")) {
+      throw new Error(
+        "Phone login is blocked. Configure Phone authentication and add this site's hostname in Appwrite Platform settings."
+      );
+    }
+    throw error;
+  }
 };
 
 export const verifyOTP = async (user, otp) => {

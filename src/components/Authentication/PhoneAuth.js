@@ -75,10 +75,13 @@ const PhoneAuth = () => {
                 </h3>
               </div>
               <Input
-                type="number"
-                placeholder="Enter your phone number"
+                type="tel"
+                inputMode="tel"
+                placeholder="Enter your 10-digit phone number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
+                pattern="[0-9]{10}"
+                maxLength={10}
                 required
                 className="p-3 border outline-none rounded-lg"
               />
